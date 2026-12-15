@@ -2,6 +2,9 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a1003c18-66b2-45c9-b437-d842d7e0a690
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Paweł Tomaszek — Kalkulator wycen i pulpity operacyjne. Tworzę kalkulatory, dashboardy i dedykowane aplikacje webowe dla firm i użytkowników indywidualnych." />
   <meta name="theme-color" content="#f4f7fb" />
@@ -529,6 +532,25 @@
     }
     .inp:focus { outline: none; border-color: #0ea5e9; }
 
+    
+    /* Kontakt: równe karty, pola i przyciski w tej samej kolejności */
+    .contact-field {
+      display: flex; align-items: center; width: 100%; box-sizing: border-box;
+      height: 64px; padding: 9px 12px; line-height: 1.4; margin: 0;
+    }
+    textarea.contact-field {
+      display: block; resize: none; font-family: inherit; font-size: 0.8rem; overflow: hidden;
+    }
+    @media (min-width: 961px) { .contact-desc { min-height: calc(3 * 1.55em); } }
+    .contact-actions {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: stretch;
+    }
+    .contact-actions .btn {
+      white-space: nowrap; padding: 10px 12px; font-size: 0.8rem; min-height: 42px; text-align: center;
+    }
+    @media (max-width: 420px) {
+      .contact-actions { grid-template-columns: 1fr; }
+    }
     /* SEKCJA 4: KONTAKT */
     .contact-grid {
       display: grid;
@@ -598,6 +620,9 @@
       color: var(--text-secondary);
     }
     .footer-nav a:hover { color: var(--accent-sky); }
+.footer-nav .footer-github{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--header-border);border-radius:999px;background:rgba(15,23,42,.04);color:var(--text-primary,#0f172a);font-weight:700;transition:background .2s,color .2s,transform .2s}
+.footer-nav .footer-github:hover{background:#0f172a;color:#fff;transform:translateY(-1px)}
+
 
     /* =========================================================================
        PREZENTACJA SAMYCH STRON OD ŚRODKA (#presentation-modal)
@@ -1147,16 +1172,16 @@
                   <h3 style="font-size:1.05rem;font-weight:800;">Formularz kontaktowy</h3>
                 </div>
               </div>
-              <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px;">
+              <p class="contact-desc" style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px;">
                 Kliknij adres e-mail poniżej, aby otworzyć formularz kontaktowy i wysłać szczegóły swojego zapytania.
               </p>
-              <button type="button" id="btn-email-address-box" class="inner-box" style="width:100%;text-align:left;font-family:var(--font-mono);font-size:0.79rem;font-weight:700;word-break:break-all;padding:9px 11px;color:var(--accent-sky);">
+              <button type="button" id="btn-email-address-box" class="inner-box contact-field" style="text-align:left;font-family:var(--font-mono);font-size:0.79rem;font-weight:700;word-break:break-all;color:var(--accent-sky);">
                 kontakt.paweltomaszek@gmail.com
               </button>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" id="btn-open-contact-email" class="btn btn-primary" style="flex:1;">
+            <div class="contact-actions">
+              <button type="button" id="btn-open-contact-email" class="btn btn-primary">
                 <span>✉️ Napisz e-mail</span>
               </button>
               <button type="button" id="btn-copy-email" class="btn">
@@ -1175,14 +1200,14 @@
                   <h3 style="font-size:1.05rem;font-weight:800;">WhatsApp</h3>
                 </div>
               </div>
-              <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px;">
+              <p class="contact-desc" style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px;">
                 Napisz wiadomość na WhatsApp lub zostaw swój numer telefonu w formularzu kontaktowym, abym mógł oddzwonić.
               </p>
-              <input type="text" id="wa-quick-msg" value="Dzień dobry Pawle, chciałbym porozmawiać o stworzeniu kalkulatora / aplikacji webowej." class="inp" style="font-size:0.78rem;padding:8px 10px;" aria-label="Treść wiadomości WhatsApp" />
+              <textarea id="wa-quick-msg" rows="2" class="inp contact-field" aria-label="Treść wiadomości WhatsApp">Dzień dobry Pawle, chciałbym porozmawiać o stworzeniu kalkulatora / aplikacji webowej.</textarea>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" id="btn-open-wa" class="btn btn-whatsapp" style="flex:1;">
+            <div class="contact-actions">
+              <button type="button" id="btn-open-wa" class="btn btn-whatsapp">
                 <span>💬 Napisz na WhatsApp</span>
               </button>
               <button type="button" id="btn-open-wa-phone" class="btn">
@@ -1201,16 +1226,16 @@
                   <h3 style="font-size:1.05rem;font-weight:800;">Facebook</h3>
                 </div>
               </div>
-              <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px;">
+              <p class="contact-desc" style="font-size:0.83rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px;">
                 Zobacz aktualne realizacje i napisz wiadomość przez Messenger na moim profilu:
               </p>
-              <div class="inner-box" style="font-size:0.8rem;font-weight:800;color:#1877f2;padding:9px 11px;">
+              <div class="inner-box contact-field" style="font-size:0.8rem;font-weight:800;color:#1877f2;">
                 Paweł Tomaszek - Kalkulator wycen i pulpity operacyjne
               </div>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <a href="https://www.facebook.com/profile.php?id=61597168420844" target="_blank" rel="noopener noreferrer" class="btn btn-facebook" style="flex:1;">
+            <div class="contact-actions">
+              <a href="https://www.facebook.com/profile.php?id=61597168420844" target="_blank" rel="noopener noreferrer" class="btn btn-facebook">
                 <span>🌐 Otwórz profil FB</span>
               </a>
               <button type="button" id="btn-copy-fb" class="btn">
@@ -1241,6 +1266,10 @@
         <a href="#projekty">Projekty (11)</a>
         <a href="#wycena">Wycena</a>
         <a href="#kontakt">Kontakt</a>
+        <a class="footer-github" href="https://github.com/PTNewProject" target="_blank" rel="noopener noreferrer" aria-label="Mój profil na GitHubie (otwiera się w nowej karcie)">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
       </nav>
     </div>
   </footer>
@@ -4065,4 +4094,4 @@
     }
   </script>
 </body>
-</html>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="a1003c18-66b2-45c9-b437-d842d7e0a690" data-app-host="app.netlify.com" data-account-tier="free"></script>
